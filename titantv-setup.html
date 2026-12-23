@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Local TV Listings — Quick Setup Guide</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1a202c;
+      --muted: #4a5568;
+      --border: #d9e1ec;
+      --primary: #1d5fd6;
+      --primary-hover: #174eb3;
+      --success: #15803d;
+      --success-bg: #ecfdf5;
+      --warn-bg: #fff8e6;
+      --warn-border: #f59e0b;
+      --warn-text: #78350f;
+      --info-bg: #eff6ff;
+      --info-border: #93c5fd;
+      --radius: 14px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 1.75rem;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+
+    header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Warning banners */
+    .banner {
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      border: 1.5px solid var(--warn-border);
+      background: var(--warn-bg);
+      color: var(--warn-text);
+    }
+
+    .banner strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 1.02rem;
+    }
+
+    .banner p {
+      margin: 0;
+      font-size: 0.96rem;
+    }
+
+    .banner-actions {
+      margin-top: 10px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Credentials box */
+    .cred-grid {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .cred-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      flex-wrap: wrap;
+    }
+
+    .cred-meta {
+      min-width: 0;
+      flex: 1 1 200px;
+    }
+
+    .cred-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .cred-value {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 1.15rem;
+      font-weight: 600;
+      word-break: break-all;
+      color: var(--text);
+    }
+
+    .cred-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    /* Buttons */
+    button, .btn {
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 600;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.05s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 10px 16px;
+      border: 1.5px solid transparent;
+    }
+
+    button:active, .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      width: 100%;
+      font-size: 1.08rem;
+      min-height: 50px;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-copy {
+      background: #ffffff;
+      color: var(--primary);
+      border-color: var(--primary);
+      min-width: 112px;
+    }
+
+    .btn-copy:hover {
+      background: var(--info-bg);
+    }
+
+    .btn-copy.copied {
+      background: var(--success-bg);
+      color: var(--success);
+      border-color: var(--success);
+    }
+
+    .btn-ghost {
+      background: #ffffff;
+      color: var(--muted);
+      border-color: var(--border);
+      padding: 10px 12px;
+    }
+
+    .btn-ghost:hover {
+      background: #f1f5f9;
+      color: var(--text);
+    }
+
+    .btn-warn {
+      background: #ffffff;
+      color: var(--warn-text);
+      border-color: var(--warn-border);
+      min-height: 38px;
+      padding: 6px 12px;
+      font-size: 0.9rem;
+    }
+
+    /* Device selector tabs */
+    .tabs-hint {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      background: #f1f5f9;
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 14px;
+      min-height: 42px;
+      font-size: 0.94rem;
+      font-weight: 600;
+    }
+
+    .tab-btn:hover {
+      background: #e2e8f0;
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .detected-badge {
+      display: inline-block;
+      background: var(--info-bg);
+      color: var(--primary);
+      border: 1px solid var(--info-border);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    /* Steps list */
+    .callout {
+      background: var(--info-bg);
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      font-size: 0.96rem;
+    }
+
+    .callout strong {
+      color: #1e3a8a;
+    }
+
+    .steps {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      counter-reset: step-counter;
+    }
+
+    .steps li {
+      counter-increment: step-counter;
+      position: relative;
+      padding-left: 44px;
+      margin-bottom: 16px;
+      font-size: 1.02rem;
+    }
+
+    .steps li:last-child {
+      margin-bottom: 0;
+    }
+
+    .steps li::before {
+      content: counter(step-counter);
+      position: absolute;
+      left: 0;
+      top: 1px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .kbd {
+      display: inline-block;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 1px 7px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .sub-section {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .sub-section h3 {
+      margin: 0 0 10px;
+      font-size: 1.02rem;
+      color: var(--muted);
+    }
+
+    /* Shared account reminders */
+    .tips-list {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .tips-list li {
+      margin-bottom: 8px;
+    }
+
+    .tips-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .print-only {
+      display: none;
+    }
+
+    /* Print styles for handouts */
+    @media print {
+      body {
+        background: #ffffff;
+        font-size: 11pt;
+      }
+      .container {
+        max-width: 100%;
+        padding: 0;
+      }
+      .card {
+        box-shadow: none;
+        border: 1px solid #cbd5e1;
+        break-inside: avoid;
+        margin-bottom: 12px;
+        padding: 14px;
+      }
+      .no-print,
+      .btn-copy,
+      .btn-ghost,
+      .tabs,
+      .tabs-hint,
+      #inapp-banner,
+      #ios-browser-banner {
+        display: none !important;
+      }
+      .tab-panel {
+        display: block !important;
+        margin-bottom: 14px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid #e2e8f0;
+        break-inside: avoid;
+      }
+      .tab-panel:last-child {
+        border-bottom: none;
+      }
+      .print-only {
+        display: block !important;
+      }
+      .print-panel-title {
+        font-size: 1.05rem;
+        font-weight: 700;
+        margin: 0 0 8px;
+      }
+      .btn-primary {
+        background: none;
+        color: #000000;
+        border: 1px solid #000000;
+        min-height: auto;
+        padding: 6px 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1 id="page-title">Local TV Listings Setup</h1>
+      <p id="page-subtitle">Add a one-tap shortcut to our local TitanTV channel lineup on your phone or computer.</p>
+    </header>
+
+    <!-- Shown automatically if opened inside Gmail / Facebook / Outlook / etc. -->
+    <div id="inapp-banner" class="banner hidden" role="alert">
+      <strong>Open this page in Safari or Chrome first</strong>
+      <p>
+        It looks like you opened this link inside an email or messaging app. Those built-in browsers can't add Home Screen shortcuts reliably.
+        Tap the <strong>⋯</strong>, <strong>⋮</strong>, or <strong>Compass / Browser</strong> icon in the corner and choose
+        <strong>Open in Safari</strong> (iPhone) or <strong>Open in Chrome</strong> (Android).
+      </p>
+      <div class="banner-actions">
+        <button type="button" class="btn-warn" id="copy-page-url-btn">Copy this page's link</button>
+      </div>
+    </div>
+
+    <!-- Shown automatically if opened on iPhone/iPad in Chrome or Firefox -->
+    <div id="ios-browser-banner" class="banner hidden" role="alert">
+      <strong>On iPhone &amp; iPad, please use Safari</strong>
+      <p>
+        Apple only lets <strong>Safari</strong> create reliable Home Screen shortcuts that remember your login.
+        Copy this link and open it in <strong>Safari</strong>, then follow the iPhone steps below.
+      </p>
+      <div class="banner-actions">
+        <button type="button" class="btn-warn" id="copy-page-url-ios-btn">Copy this page's link</button>
+      </div>
+    </div>
+
+    <!-- Step 1: Credentials -->
+    <section class="card" aria-labelledby="creds-heading">
+      <h2 id="creds-heading">1. Our Shared TitanTV Login</h2>
+
+      <div class="cred-grid">
+        <div class="cred-row">
+          <div class="cred-meta">
+            <div class="cred-label">Username / Email</div>
+            <div class="cred-value" id="display-username"></div>
+          </div>
+          <div class="cred-actions">
+            <button type="button" class="btn-copy" data-copy="username" aria-label="Copy username">Copy</button>
+          </div>
+        </div>
+
+        <div class="cred-row">
+          <div class="cred-meta">
+            <div class="cred-label">Password</div>
+            <div class="cred-value" id="display-password"></div>
+          </div>
+          <div class="cred-actions">
+            <button type="button" class="btn-ghost" id="toggle-pw-btn" aria-pressed="false">Hide</button>
+            <button type="button" class="btn-copy" data-copy="password" aria-label="Copy password">Copy</button>
+          </div>
+        </div>
+      </div>
+
+      <a id="open-titantv-link" class="btn btn-primary" href="https://www.titantv.com" target="_blank" rel="noopener noreferrer">
+        Open TitanTV.com ↗
+      </a>
+      <p class="print-only" style="margin: 8px 0 0; font-size: 0.95rem;">
+        Website: <strong id="print-url">https://www.titantv.com</strong>
+      </p>
+    </section>
+
+    <!-- Step 2: Device-specific instructions -->
+    <section class="card" aria-labelledby="steps-heading">
+      <h2 id="steps-heading">
+        2. Create Your Shortcut
+        <span id="detected-badge" class="detected-badge hidden"></span>
+      </h2>
+      <p class="tabs-hint">Choose your device and browser below:</p>
+
+      <div class="tabs" role="tablist" aria-label="Choose your device and browser">
+        <button type="button" class="tab-btn" role="tab" id="tab-ios" aria-controls="panel-ios" aria-selected="false">iPhone / iPad</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-android" aria-controls="panel-android" aria-selected="false">Android</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-chrome" aria-controls="panel-chrome" aria-selected="false">Desktop Chrome</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-firefox" aria-controls="panel-firefox" aria-selected="false">Desktop Firefox</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-safari" aria-controls="panel-safari" aria-selected="false">Mac Safari</button>
+      </div>
+
+      <!-- iPhone / iPad -->
+      <div id="panel-ios" class="tab-panel hidden" role="tabpanel" aria-labelledby="tab-ios">
+        <div class="print-only print-panel-title">iPhone / iPad (Safari)</div>
+        <div class="callout">
+          <strong>Important on iPhone &amp; iPad:</strong> Use <strong>Safari</strong>, and add the Home Screen icon <strong>first</strong>—then sign in inside the new icon so your login sticks.
+        </div>
+        <ol class="steps">
+          <li>Open <strong>Safari</strong> and tap <strong>Open TitanTV.com</strong> above (or go to <strong>titantv.com</strong>).</li>
+          <li>Tap the <strong>Share</strong> button at the bottom of Safari (the square with an arrow pointing up: <strong>↑</strong>).</li>
+          <li>Scroll down and tap <strong>Add to Home Screen</strong>, then tap <strong>Add</strong> in the top-right corner.</li>
+          <li>Go to your Home Screen and tap the new <strong>TitanTV</strong> icon.</li>
+          <li>Tap <strong>Login</strong>, paste the username and password from above, check <strong>Remember Me</strong> (if shown), and tap <strong>Save Password</strong> when iPhone asks.</li>
+        </ol>
+      </div>
+
+      <!-- Android -->
+      <div id="panel-android" class="tab-panel hidden" role="tabpanel" aria-labelledby="tab-android">
+        <div class="print-only print-panel-title">Android (Chrome or Firefox)</div>
+        <ol class="steps">
+          <li>Open <strong>Chrome</strong> (or <strong>Firefox</strong>) and tap <strong>Open TitanTV.com</strong> above.</li>
+          <li>Tap <strong>Login</strong>, paste the username and password from above, and check <strong>Remember Me</strong> (if shown).</li>
+          <li>When your phone asks to save the password, tap <strong>Save</strong> so you won't have to retype it later.</li>
+          <li>Tap the <strong>⋮</strong> menu in the top-right corner and choose <strong>Add to Home screen</strong> (or <strong>Install app</strong>).</li>
+          <li>Tap <strong>Add</strong> (or <strong>Install</strong>). You'll now have a one-tap TV Listings icon on your Home Screen.</li>
+        </ol>
+      </div>
+
+      <!-- Desktop Chrome -->
+      <div id="panel-chrome" class="tab-panel hidden" role="tabpanel" aria-labelledby="tab-chrome">
+        <div class="print-only print-panel-title">Windows / Mac — Google Chrome</div>
+        <ol class="steps">
+          <li>Click <strong>Open TitanTV.com</strong> above.</li>
+          <li>Click <strong>Login</strong>, enter the username and password from above, and click <strong>Save</strong> when Chrome offers to save the password.</li>
+          <li>To bookmark it, click the <strong>star (☆)</strong> on the right side of the address bar, set Folder to <strong>Bookmarks bar</strong>, and click <strong>Done</strong>.</li>
+        </ol>
+        <div class="sub-section">
+          <h3>Optional: Put a TV Guide icon on your Desktop</h3>
+          <ol class="steps">
+            <li>While on TitanTV, click the <strong>⋮</strong> menu in Chrome's top-right corner.</li>
+            <li>Go to <strong>Cast, save, and share</strong> → <strong>Create shortcut…</strong> (or <strong>Install page as app…</strong>) and click <strong>Create</strong>.</li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- Desktop Firefox -->
+      <div id="panel-firefox" class="tab-panel hidden" role="tabpanel" aria-labelledby="tab-firefox">
+        <div class="print-only print-panel-title">Windows / Mac — Firefox</div>
+        <ol class="steps">
+          <li>Click <strong>Open TitanTV.com</strong> above.</li>
+          <li>Click <strong>Login</strong>, enter the username and password from above, and click <strong>Save</strong> when Firefox asks to save the login.</li>
+          <li>Click the <strong>star (☆)</strong> on the right side of the address bar (or press <span class="kbd">Ctrl+D</span> / <span class="kbd">Cmd+D</span>).</li>
+          <li>Set Location to <strong>Bookmarks Toolbar</strong> and click <strong>Save</strong>. <em>(If you don't see your Bookmarks Toolbar, press <span class="kbd">Ctrl+Shift+B</span> on Windows or <span class="kbd">Cmd+Shift+B</span> on Mac.)</em></li>
+        </ol>
+        <div class="sub-section">
+          <h3>Optional: Put a shortcut on your Desktop</h3>
+          <p style="margin: 0;">Make the Firefox window slightly smaller so you can see your Desktop, then drag the <strong>padlock icon</strong> from the left of the address bar directly onto your Desktop.</p>
+        </div>
+      </div>
+
+      <!-- Mac Safari -->
+      <div id="panel-safari" class="tab-panel hidden" role="tabpanel" aria-labelledby="tab-safari">
+        <div class="print-only print-panel-title">Mac — Safari</div>
+        <ol class="steps">
+          <li>Click <strong>Open TitanTV.com</strong> above.</li>
+          <li>Click <strong>Login</strong>, enter the username and password from above, and click <strong>Save Password</strong> when Safari prompts you.</li>
+          <li><strong>Recommended (macOS Sonoma or newer):</strong> In the top menu bar, click <strong>File → Add to Dock…</strong> then click <strong>Add</strong> to create a standalone TV Listings icon in your Dock.</li>
+          <li><strong>Or save as a Bookmark:</strong> Press <span class="kbd">Cmd+D</span>, choose <strong>Favorites</strong>, and click <strong>Add</strong>.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Reminders -->
+    <section class="card" aria-labelledby="tips-heading">
+      <h2 id="tips-heading">Helpful Reminders</h2>
+      <ul class="tips-list">
+        <li><strong>Always tap "Save Password":</strong> Browsers (especially Safari) sometimes sign you out after a week or two. Saving the password makes signing back in a single tap.</li>
+        <li><strong>Please don't change the password or edit channels:</strong> This login is shared so everyone sees the exact same local lineup.</li>
+        <li><strong>Bookmark <code>titantv.com</code> directly:</strong> Avoid bookmarking a temporary show or search page—stick to the main homepage for the most reliable shortcut.</li>
+      </ul>
+    </section>
+
+    <footer>
+      <div id="contact-line"></div>
+      <button type="button" class="btn-ghost no-print" onclick="window.print()">Print Instructions Handout</button>
+    </footer>
+  </div>
+
+  <script>
+    // =========================================================================
+    //  CONFIGURATION — Edit these values before sharing this file!
+    // =========================================================================
+    const CONFIG = {
+      title: "Local TV Listings — Quick Setup",
+      subtitle: "Sign in once and add a one-tap shortcut to our local TitanTV channel guide.",
+      username: "taylorcommunitylistings",
+      password: "Taylor123!",
+      titantvUrl: "https://www.titantv.com",
+      contactInfo: "" // Optional, e.g. "Need help? Email taylorcommunitylistings@gmail.com 978-239-7401"
+    };
+    // =========================================================================
+
+    // Populate UI from CONFIG
+    document.title = CONFIG.title;
+    document.getElementById("page-title").textContent = CONFIG.title;
+    document.getElementById("page-subtitle").textContent = CONFIG.subtitle;
+    document.getElementById("display-username").textContent = CONFIG.username;
+    document.getElementById("display-password").textContent = CONFIG.password;
+    document.getElementById("open-titantv-link").href = CONFIG.titantvUrl;
+    document.getElementById("print-url").textContent = CONFIG.titantvUrl;
+
+    const contactEl = document.getElementById("contact-line");
+    if (CONFIG.contactInfo) {
+      contactEl.textContent = CONFIG.contactInfo;
+    } else {
+      contactEl.classList.add("hidden");
+    }
+
+    // Show / Hide password toggle
+    let passwordVisible = true;
+    const pwDisplay = document.getElementById("display-password");
+    const togglePwBtn = document.getElementById("toggle-pw-btn");
+    togglePwBtn.addEventListener("click", () => {
+      passwordVisible = !passwordVisible;
+      pwDisplay.textContent = passwordVisible ? CONFIG.password : "•".repeat(Math.max(8, CONFIG.password.length));
+      togglePwBtn.textContent = passwordVisible ? "Hide" : "Show";
+      togglePwBtn.setAttribute("aria-pressed", String(!passwordVisible));
+    });
+
+    // Reliable clipboard copy (works on HTTPS, localhost, and file://)
+    async function copyText(text, btn, defaultLabel) {
+      let ok = false;
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(text);
+          ok = true;
+        } catch (_) {
+          ok = false;
+        }
+      }
+      if (!ok) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        try {
+          ok = document.execCommand("copy");
+        } catch (_) {
+          ok = false;
+        }
+        document.body.removeChild(ta);
+      }
+      if (ok) {
+        btn.textContent = "✓ Copied!";
+        btn.classList.add("copied");
+        setTimeout(() => {
+          btn.textContent = defaultLabel;
+          btn.classList.remove("copied");
+        }, 2000);
+      } else {
+        alert("Could not copy automatically. Please highlight and copy it manually.");
+      }
+    }
+
+    document.querySelectorAll("[data-copy]").forEach((btn) => {
+      const key = btn.getAttribute("data-copy");
+      btn.addEventListener("click", () => copyText(CONFIG[key], btn, "Copy"));
+    });
+
+    const copyUrlHandler = (btn) => () => copyText(window.location.href, btn, "Copy this page's link");
+    const copyUrlBtn = document.getElementById("copy-page-url-btn");
+    const copyUrlIosBtn = document.getElementById("copy-page-url-ios-btn");
+    copyUrlBtn.addEventListener("click", copyUrlHandler(copyUrlBtn));
+    copyUrlIosBtn.addEventListener("click", copyUrlHandler(copyUrlIosBtn));
+
+    // Tabs logic
+    const tabMap = {
+      ios: { label: "iPhone / iPad", tab: "tab-ios", panel: "panel-ios" },
+      android: { label: "Android", tab: "tab-android", panel: "panel-android" },
+      chrome: { label: "Desktop Chrome", tab: "tab-chrome", panel: "panel-chrome" },
+      firefox: { label: "Desktop Firefox", tab: "tab-firefox", panel: "panel-firefox" },
+      safari: { label: "Mac Safari", tab: "tab-safari", panel: "panel-safari" }
+    };
+
+    function selectTab(key) {
+      Object.entries(tabMap).forEach(([k, info]) => {
+        const isSelected = k === key;
+        document.getElementById(info.tab).setAttribute("aria-selected", String(isSelected));
+        document.getElementById(info.panel).classList.toggle("hidden", !isSelected);
+      });
+    }
+
+    Object.entries(tabMap).forEach(([key, info]) => {
+      document.getElementById(info.tab).addEventListener("click", () => selectTab(key));
+    });
+
+    // Platform & in-app browser detection
+    function detectEnvironment() {
+      const ua = navigator.userAgent || "";
+      const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      const isAndroid = /Android/i.test(ua);
+      const isMac = /Macintosh|Mac OS X/i.test(ua) && !isIOS;
+
+      // Detect common in-app WebViews (Facebook, Instagram, Gmail/Google app, Outlook, LinkedIn, Android WebView)
+      const isInApp =
+        /FBAN|FBAV|Instagram|Line\/|Twitter|LinkedInApp|Snapchat|MicroMessenger|GSA\/|Outlook/i.test(ua) ||
+        (isAndroid && /; wv\)/i.test(ua)) ||
+        (isIOS && /AppleWebKit/i.test(ua) && !/Safari/i.test(ua) && !/CriOS|FxiOS|EdgiOS/i.test(ua));
+
+      if (isInApp) {
+        document.getElementById("inapp-banner").classList.remove("hidden");
+      } else if (isIOS && /CriOS|FxiOS|EdgiOS/i.test(ua)) {
+        document.getElementById("ios-browser-banner").classList.remove("hidden");
+      }
+
+      let detected = "chrome";
+      if (isIOS) {
+        detected = "ios";
+      } else if (isAndroid) {
+        detected = "android";
+      } else if (/Firefox\//i.test(ua)) {
+        detected = "firefox";
+      } else if (isMac && /Safari\//i.test(ua) && !/Chrome|Chromium|Edg\//i.test(ua)) {
+        detected = "safari";
+      } else {
+        detected = "chrome";
+      }
+
+      selectTab(detected);
+      const badge = document.getElementById("detected-badge");
+      badge.textContent = "Detected: " + tabMap[detected].label;
+      badge.classList.remove("hidden");
+    }
+
+    detectEnvironment();
+  </script>
+</body>
+</html>
